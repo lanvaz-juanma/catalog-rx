@@ -1,0 +1,50 @@
+services:
+    api:
+        build: ./docker/php
+        volumes:
+            - .:/app
+        ports:
+            - "127.0.0.1:${APP_PORT:-8765}:8765"
+        environment:
+            DB_HOST: ${DB_HOST:-postgres}
+            DB_PORT: ${DB_PORT:-5432}
+            DB_DATABASE: ${DB_DATABASE}
+            DB_USERNAME: ${DB_USERNAME}
+            DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+            REDIS_HOST: ${REDIS_HOST:-redis}
+            REDIS_PORT: ${REDIS_PORT:-6379}
+        depends_on:
+            postgres:
+                condition: service_healthy
+        command: php bin/cake.php server -H 0.0.0.0 -p 8765
+
+    postgres:
+        image: postgres:18.7-alpine
+        ports:
+            - "127.0.0.1:5433:5432"
+        environment:
+            POSTGRES_DB: ${DB_DATABASE}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+        volumes:
+            - postgres_data:/var/lib/postgresql
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+            interval: 5s
+            timeout: 3s
+            retries: 10
+            start_period: 10s
+
+    redis:
+        image: redis:8.12.2-alpine
+        command: ["redis-server", "--save", "", "--appendonly", "no"]
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+volumes:
+    postgres_data:
