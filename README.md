@@ -26,7 +26,7 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
 ## Roadmap
 - [x] Catalog schema with constraints (FKs, CHECKs, unique SKU/slug)
 - [x] Models with validation, application rules and tests
-- [ ] Seed command (~200k products)
+- [x] Seed command (~200k products)
 - [ ] Naive search endpoint, measured
 - [ ] Indexes with before/after `EXPLAIN ANALYZE`
 - [ ] Search service with Redis cache

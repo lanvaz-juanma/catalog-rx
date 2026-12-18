@@ -26,7 +26,7 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
 ## Hoja de ruta (Roadmap)
 - [x] Esquema del catálogo con restricciones (FKs, CHECKs, SKU/slug únicos)
 - [x] Modelos con validaciones, reglas de aplicación y tests
-- [ ] Comando de *seed* (~200k productos)
+- [x] Comando de *seed* (~200k productos)
 - [ ] Endpoint de búsqueda sin optimizar (*naive*), medido
 - [ ] Índices con comparativa de `EXPLAIN ANALYZE` (antes y después)
 - [ ] Servicio de búsqueda con caché en Redis
