@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
@@ -100,4 +101,42 @@ class ProductsTable extends Table
 
         return $rules;
     }
+
+    public function findSearch(
+        SelectQuery $query,
+        ?string     $term = null,
+        ?int        $categoryId = null,
+        ?int        $brandId = null,
+        ?string     $minPrice = null,
+        ?string     $maxPrice = null,):
+    SelectQuery
+    {
+        $query
+            ->contain(['Categories', 'Brands'])
+            ->where(['Products.active' => true]);
+
+        if ($term !== null && $term !== '') {
+            $query->where(['Products.name ILIKE' => '%' . $this->escapeLike($term) . '%']);
+        }
+        if ($categoryId !== null) {
+            $query->where(['Products.category_id' => $categoryId]);
+        }
+        if ($brandId !== null) {
+            $query->where(['Products.category_id' => $brandId]);
+        }
+        if ($minPrice !== null) {
+            $query->where(['Products.category_id' => $minPrice]);
+        }
+        if ($maxPrice !== null) {
+            $query->where(['Products.category_id' => $maxPrice]);
+        }
+
+        return $query;
+    }
+
+    private function escapeLike(string $value): string
+    {
+        return addcslashes($value, '\\%_');
+    }
+
 }
