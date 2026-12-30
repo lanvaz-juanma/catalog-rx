@@ -25,6 +25,12 @@ $database = [
     'log' => false,
 ];
 
+$redis = [
+    'className' => RedisEngine::class,
+    'server' => env('REDIS_HOST', 'redis'),
+    'port' => (int)env('REDIS_PORT', 6379),
+];
+
 return [
     /*
      * Debug Level:
@@ -121,14 +127,14 @@ return [
             'path' => CACHE,
             'url' => env('CACHE_DEFAULT_URL', null),
         ],
-
         'catalog_search' => [
-            'className' => RedisEngine::class,
-            'host' => env('REDIS_HOST', 'redis'),
-            'port' => (int)env('REDIS_PORT', 6379),
-            'prefix' => 'catalog_rx:search:',
-            'duration' => '+10 minutes',
-        ],
+                'prefix' => 'catalog_rx:search:',
+                'duration' => '+10 minutes'
+            ] + $redis,
+        'catalog_reports' => [
+                'prefix' => 'catalog_rx:reports:',
+                'duration' => '+1 hour'
+            ] + $redis,
 
         /*
          * Configure the cache used for general framework caching.
@@ -160,7 +166,6 @@ return [
             'url' => env('CACHE_CAKEMODEL_URL', null),
         ],
     ],
-
     /*
      * Configure the Error and Exception handlers used by your application.
      *

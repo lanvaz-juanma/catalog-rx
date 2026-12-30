@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use Cake\Database\Expression\IdentifierExpression;
+use Cake\Database\Expression\QueryExpression;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -138,6 +140,31 @@ class ProductsTable extends Table
     private function escapeLike(string $value): string
     {
         return addcslashes($value, '\\%_');
+    }
+
+    /**
+     * Active products below their minimum stock, summarized per category.
+     */
+    public function findLowStockByCategory(SelectQuery $query): SelectQuery
+    {
+        $missingUnits = $query->expr('Products.minimum_stock - Products.stock');
+
+        return $query
+            ->select([
+                'category_id' => 'Categories.id',
+                'category_name' => 'Categories.name',
+                'products' => $query->func()->count('*'),
+                'missing_units' => $query->func()->sum($missingUnits),
+            ])
+            ->innerJoinWith('Categories')
+            ->where(['Products.active' => true])
+            ->where(fn (QueryExpression $exp) => $exp->lt(
+                'Products.stock',
+                new IdentifierExpression('Products.minimum_stock'),
+            ))
+            ->groupBy(['Categories.id', 'Categories.name'])
+            ->orderBy(['missing_units' => 'DESC', 'Categories.name' => 'ASC'])
+            ->disableHydration();
     }
 
 }

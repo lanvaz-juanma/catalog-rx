@@ -22,6 +22,7 @@ use App\Middleware\HostHeaderMiddleware;
 use App\Model\Table\ProductsTable;
 use App\Service\CatalogCache;
 use App\Service\ProductSearchService;
+use App\Service\StockReportService;
 use Cake\Cache\Cache;
 use Cake\Core\Configure;
 use Cake\Core\ContainerInterface;
@@ -116,12 +117,8 @@ class Application extends BaseApplication
      */
     public function services(ContainerInterface $container): void
     {
-        // Allow your Tables to be dependency injected
-        //$container->delegate(new \Cake\ORM\Locator\TableContainer());
-
         $container->add(ProductSearchService::class, function (): ProductSearchService {
-            $products = TableRegistry::getTableLocator()->get('Products');
-            assert($products instanceof ProductsTable);
+            $products = $this->productsTable();
 
             return new ProductSearchService(
                 $products,
@@ -129,10 +126,17 @@ class Application extends BaseApplication
             );
         });
 
+        $container->add(StockReportService::class, function (): StockReportService {
+            $products = $this->productsTable();
+
+            return new StockReportService(
+                $products,
+                new CatalogCache($products->getConnection(), Cache::pool('catalog_reports')),
+            );
+        });
+
         $container->add(BenchmarkSearchCommand::class)
             ->addArgument(ProductSearchService::class);
-
-
     }
 
     /**
@@ -147,5 +151,13 @@ class Application extends BaseApplication
         // $eventManager->on(new SomeCustomListenerClass());
 
         return $eventManager;
+    }
+
+    private function productsTable(): ProductsTable
+    {
+        $products = TableRegistry::getTableLocator()->get('Products');
+        assert($products instanceof ProductsTable);
+
+        return $products;
     }
 }
