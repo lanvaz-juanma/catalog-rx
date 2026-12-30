@@ -30,15 +30,8 @@ return function (RouteBuilder $routes): void {
     $routes->setRouteClass(DashedRoute::class);
 
     $routes->scope('/api', function (RouteBuilder $builder): void {
-
         $builder->get('/products', ['controller' => 'Products', 'action' => 'index']);
         $builder->get('/reports/low-stock', ['controller' => 'Reports', 'action' => 'lowStock']);
-
     });
 
-    $routes->scope('/', function (RouteBuilder $builder): void {
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
-        $builder->connect('/pages/*', 'Pages::display');
-        $builder->fallbacks();
-    });
 };
