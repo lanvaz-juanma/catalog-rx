@@ -28,6 +28,6 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
 - [x] Models with validation, application rules and tests
 - [x] Seed command (~200k products)
 - [x] Naive search endpoint, measured
-- [ ] Indexes with before/after `EXPLAIN ANALYZE`
+- [x] Indexes with before/after `EXPLAIN ANALYZE`
 - [ ] Search service with Redis cache
 - [ ] Stock reports

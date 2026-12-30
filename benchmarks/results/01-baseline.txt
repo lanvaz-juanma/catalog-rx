@@ -1,114 +1,115 @@
+VACUUM
 === A. Text search: q=drill, first page ===
                                                                         QUERY PLAN                                                                        
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=6274.55..6276.88 rows=20 width=212) (actual time=65.939..71.357 rows=20.00 loops=1)
-   Buffers: shared hit=3957
-   ->  Gather Merge  (cost=6274.55..8813.98 rows=21804 width=212) (actual time=65.937..71.353 rows=20.00 loops=1)
+ Limit  (cost=6274.58..6276.91 rows=20 width=212) (actual time=71.562..77.725 rows=20.00 loops=1)
+   Buffers: shared hit=278 read=3679
+   ->  Gather Merge  (cost=6274.58..8814.25 rows=21806 width=212) (actual time=71.560..77.720 rows=20.00 loops=1)
          Workers Planned: 2
          Workers Launched: 2
-         Buffers: shared hit=3957
-         ->  Sort  (cost=5274.52..5297.24 rows=9085 width=212) (actual time=57.195..57.198 rows=13.67 loops=3)
+         Buffers: shared hit=278 read=3679
+         ->  Sort  (cost=5274.56..5297.27 rows=9086 width=212) (actual time=63.083..63.088 rows=17.67 loops=3)
                Sort Key: p.name
                Sort Method: top-N heapsort  Memory: 33kB
-               Buffers: shared hit=3957
+               Buffers: shared hit=278 read=3679
                Worker 0:  Sort Method: top-N heapsort  Memory: 30kB
                Worker 1:  Sort Method: top-N heapsort  Memory: 30kB
-               ->  Hash Join  (cost=5.38..5032.78 rows=9085 width=212) (actual time=0.211..53.119 rows=7495.67 loops=3)
+               ->  Hash Join  (cost=5.38..5032.78 rows=9086 width=212) (actual time=0.364..58.560 rows=7495.67 loops=3)
                      Hash Cond: (p.brand_id = b.id)
-                     Buffers: shared hit=3941
-                     ->  Hash Join  (cost=2.12..5004.66 rows=9085 width=171) (actual time=0.117..50.899 rows=7495.67 loops=3)
+                     Buffers: shared hit=262 read=3679
+                     ->  Hash Join  (cost=2.12..5004.67 rows=9086 width=171) (actual time=0.278..56.190 rows=7495.67 loops=3)
                            Hash Cond: (p.category_id = c.id)
-                           Buffers: shared hit=3938
-                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=9085 width=124) (actual time=0.023..48.440 rows=7495.67 loops=3)
+                           Buffers: shared hit=259 read=3679
+                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=9086 width=124) (actual time=0.200..53.477 rows=7495.67 loops=3)
                                  Filter: (active AND ((name)::text ~~* '%drill%'::text))
                                  Rows Removed by Filter: 59171
-                                 Buffers: shared hit=3935
-                           ->  Hash  (cost=1.50..1.50 rows=50 width=47) (actual time=0.041..0.042 rows=50.00 loops=3)
+                                 Buffers: shared hit=256 read=3679
+                           ->  Hash  (cost=1.50..1.50 rows=50 width=47) (actual time=0.040..0.041 rows=50.00 loops=3)
                                  Buckets: 1024  Batches: 1  Memory Usage: 13kB
                                  Buffers: shared hit=3
-                                 ->  Seq Scan on categories c  (cost=0.00..1.50 rows=50 width=47) (actual time=0.015..0.018 rows=50.00 loops=3)
+                                 ->  Seq Scan on categories c  (cost=0.00..1.50 rows=50 width=47) (actual time=0.016..0.018 rows=50.00 loops=3)
                                        Buffers: shared hit=3
-                     ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.060..0.061 rows=100.00 loops=3)
+                     ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.055..0.056 rows=100.00 loops=3)
                            Buckets: 1024  Batches: 1  Memory Usage: 16kB
                            Buffers: shared hit=3
-                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.019..0.025 rows=100.00 loops=3)
+                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.020..0.025 rows=100.00 loops=3)
                                  Buffers: shared hit=3
  Planning:
-   Buffers: shared hit=343
- Planning Time: 4.657 ms
- Execution Time: 71.827 ms
+   Buffers: shared hit=219 read=14
+ Planning Time: 9.864 ms
+ Execution Time: 77.956 ms
 (36 rows)
 
 === B. Category filter: category_id=3, first page ===
                                                                        QUERY PLAN                                                                        
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=6045.25..6047.58 rows=20 width=212) (actual time=19.817..25.009 rows=20.00 loops=1)
+ Limit  (cost=6045.25..6047.58 rows=20 width=212) (actual time=15.857..21.605 rows=20.00 loops=1)
    Buffers: shared hit=3957
-   ->  Gather Merge  (cost=6045.25..6470.71 rows=3653 width=212) (actual time=19.815..25.006 rows=20.00 loops=1)
+   ->  Gather Merge  (cost=6045.25..6470.71 rows=3653 width=212) (actual time=15.855..21.601 rows=20.00 loops=1)
          Workers Planned: 2
          Workers Launched: 2
          Buffers: shared hit=3957
-         ->  Sort  (cost=5045.23..5049.04 rows=1522 width=212) (actual time=11.281..11.285 rows=18.33 loops=3)
+         ->  Sort  (cost=5045.23..5049.04 rows=1522 width=212) (actual time=8.762..8.765 rows=15.67 loops=3)
                Sort Key: p.name
                Sort Method: top-N heapsort  Memory: 33kB
                Buffers: shared hit=3957
-               Worker 0:  Sort Method: top-N heapsort  Memory: 34kB
-               Worker 1:  Sort Method: top-N heapsort  Memory: 32kB
-               ->  Hash Join  (cost=3.25..5004.73 rows=1522 width=212) (actual time=0.170..10.492 rows=1192.33 loops=3)
+               Worker 0:  Sort Method: top-N heapsort  Memory: 32kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 33kB
+               ->  Hash Join  (cost=3.25..5004.73 rows=1522 width=212) (actual time=0.159..8.059 rows=1192.33 loops=3)
                      Hash Cond: (p.brand_id = b.id)
                      Buffers: shared hit=3941
-                     ->  Nested Loop  (cost=0.00..4997.32 rows=1522 width=171) (actual time=0.065..9.999 rows=1192.33 loops=3)
+                     ->  Nested Loop  (cost=0.00..4997.32 rows=1522 width=171) (actual time=0.052..7.616 rows=1192.33 loops=3)
                            Buffers: shared hit=3938
-                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=124) (actual time=0.019..9.381 rows=1192.33 loops=3)
+                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=124) (actual time=0.022..7.126 rows=1192.33 loops=3)
                                  Filter: (active AND (category_id = 3))
                                  Rows Removed by Filter: 65474
                                  Buffers: shared hit=3935
                            ->  Materialize  (cost=0.00..1.63 rows=1 width=47) (actual time=0.000..0.000 rows=1.00 loops=3577)
                                  Storage: Memory  Maximum Storage: 17kB
                                  Buffers: shared hit=3
-                                 ->  Seq Scan on categories c  (cost=0.00..1.62 rows=1 width=47) (actual time=0.028..0.031 rows=1.00 loops=3)
+                                 ->  Seq Scan on categories c  (cost=0.00..1.62 rows=1 width=47) (actual time=0.019..0.022 rows=1.00 loops=3)
                                        Filter: (id = 3)
                                        Rows Removed by Filter: 49
                                        Buffers: shared hit=3
-                     ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.066..0.066 rows=100.00 loops=3)
+                     ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.078..0.079 rows=100.00 loops=3)
                            Buckets: 1024  Batches: 1  Memory Usage: 16kB
                            Buffers: shared hit=3
-                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.014..0.021 rows=100.00 loops=3)
+                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.026..0.031 rows=100.00 loops=3)
                                  Buffers: shared hit=3
  Planning:
    Buffers: shared hit=12
- Planning Time: 0.432 ms
- Execution Time: 25.249 ms
+ Planning Time: 0.379 ms
+ Execution Time: 21.785 ms
 (37 rows)
 
 === C. Category filter, deep page (page 150) ===
                                                                        QUERY PLAN                                                                        
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=6450.20..6452.79 rows=20 width=212) (actual time=21.221..25.184 rows=20.00 loops=1)
+ Limit  (cost=6450.20..6452.79 rows=20 width=212) (actual time=18.660..22.095 rows=20.00 loops=1)
    Buffers: shared hit=3955
-   ->  Nested Loop  (cost=6064.55..6537.17 rows=3652 width=212) (actual time=18.774..25.091 rows=3000.00 loops=1)
+   ->  Nested Loop  (cost=6064.55..6537.17 rows=3652 width=212) (actual time=16.114..22.002 rows=3000.00 loops=1)
          Buffers: shared hit=3955
-         ->  Gather Merge  (cost=6064.55..6489.89 rows=3652 width=165) (actual time=18.746..23.853 rows=3000.00 loops=1)
+         ->  Gather Merge  (cost=6064.55..6489.89 rows=3652 width=165) (actual time=16.087..20.760 rows=3000.00 loops=1)
                Workers Planned: 2
                Workers Launched: 2
                Buffers: shared hit=3954
-               ->  Sort  (cost=5064.53..5068.33 rows=1522 width=165) (actual time=10.465..10.529 rows=1054.00 loops=3)
+               ->  Sort  (cost=5064.53..5068.33 rows=1522 width=165) (actual time=8.585..8.656 rows=1051.00 loops=3)
                      Sort Key: p.name
-                     Sort Method: quicksort  Memory: 564kB
+                     Sort Method: quicksort  Memory: 548kB
                      Buffers: shared hit=3954
-                     Worker 0:  Sort Method: quicksort  Memory: 139kB
-                     Worker 1:  Sort Method: quicksort  Memory: 126kB
-                     ->  Hash Join  (cost=3.25..4984.08 rows=1522 width=165) (actual time=0.112..8.751 rows=1192.33 loops=3)
+                     Worker 0:  Sort Method: quicksort  Memory: 132kB
+                     Worker 1:  Sort Method: quicksort  Memory: 148kB
+                     ->  Hash Join  (cost=3.25..4984.08 rows=1522 width=165) (actual time=0.111..6.852 rows=1192.33 loops=3)
                            Hash Cond: (p.brand_id = b.id)
                            Buffers: shared hit=3938
-                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=124) (actual time=0.016..8.320 rows=1192.33 loops=3)
+                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=124) (actual time=0.015..6.452 rows=1192.33 loops=3)
                                  Filter: (active AND (category_id = 3))
                                  Rows Removed by Filter: 65474
                                  Buffers: shared hit=3935
-                           ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.065..0.066 rows=100.00 loops=3)
+                           ->  Hash  (cost=2.00..2.00 rows=100 width=41) (actual time=0.066..0.067 rows=100.00 loops=3)
                                  Buckets: 1024  Batches: 1  Memory Usage: 16kB
                                  Buffers: shared hit=3
-                                 ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.024..0.029 rows=100.00 loops=3)
+                                 ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.028..0.032 rows=100.00 loops=3)
                                        Buffers: shared hit=3
          ->  Materialize  (cost=0.00..1.63 rows=1 width=47) (actual time=0.000..0.000 rows=1.00 loops=3000)
                Storage: Memory  Maximum Storage: 17kB
@@ -119,45 +120,86 @@
                      Buffers: shared hit=1
  Planning:
    Buffers: shared hit=4
- Planning Time: 0.539 ms
- Execution Time: 25.623 ms
+ Planning Time: 0.357 ms
+ Execution Time: 22.397 ms
 (37 rows)
 
 === D. Pagination count: category_id=3 ===
                                                                        QUERY PLAN                                                                       
 --------------------------------------------------------------------------------------------------------------------------------------------------------
- Finalize Aggregate  (cost=6008.75..6008.76 rows=1 width=8) (actual time=16.498..20.781 rows=1.00 loops=1)
+ Finalize Aggregate  (cost=6008.75..6008.76 rows=1 width=8) (actual time=14.551..18.295 rows=1.00 loops=1)
    Buffers: shared hit=3941
-   ->  Gather  (cost=6008.54..6008.75 rows=2 width=8) (actual time=16.234..20.772 rows=3.00 loops=1)
+   ->  Gather  (cost=6008.54..6008.75 rows=2 width=8) (actual time=14.321..18.288 rows=3.00 loops=1)
          Workers Planned: 2
          Workers Launched: 2
          Buffers: shared hit=3941
-         ->  Partial Aggregate  (cost=5008.54..5008.55 rows=1 width=8) (actual time=9.220..9.222 rows=1.00 loops=3)
+         ->  Partial Aggregate  (cost=5008.54..5008.55 rows=1 width=8) (actual time=7.428..7.430 rows=1.00 loops=3)
                Buffers: shared hit=3941
-               ->  Hash Join  (cost=3.25..5004.73 rows=1522 width=0) (actual time=0.140..9.124 rows=1192.33 loops=3)
+               ->  Hash Join  (cost=3.25..5004.73 rows=1522 width=0) (actual time=0.162..7.364 rows=1192.33 loops=3)
                      Hash Cond: (p.brand_id = b.id)
                      Buffers: shared hit=3941
-                     ->  Nested Loop  (cost=0.00..4997.32 rows=1522 width=8) (actual time=0.063..8.810 rows=1192.33 loops=3)
+                     ->  Nested Loop  (cost=0.00..4997.32 rows=1522 width=8) (actual time=0.057..7.055 rows=1192.33 loops=3)
                            Buffers: shared hit=3938
-                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=16) (actual time=0.027..8.378 rows=1192.33 loops=3)
+                           ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=1522 width=16) (actual time=0.024..6.693 rows=1192.33 loops=3)
                                  Filter: (active AND (category_id = 3))
                                  Rows Removed by Filter: 65474
                                  Buffers: shared hit=3935
                            ->  Materialize  (cost=0.00..1.63 rows=1 width=8) (actual time=0.000..0.000 rows=1.00 loops=3577)
                                  Storage: Memory  Maximum Storage: 17kB
                                  Buffers: shared hit=3
-                                 ->  Seq Scan on categories c  (cost=0.00..1.62 rows=1 width=8) (actual time=0.022..0.025 rows=1.00 loops=3)
+                                 ->  Seq Scan on categories c  (cost=0.00..1.62 rows=1 width=8) (actual time=0.021..0.024 rows=1.00 loops=3)
                                        Filter: (id = 3)
                                        Rows Removed by Filter: 49
                                        Buffers: shared hit=3
-                     ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.048..0.048 rows=100.00 loops=3)
+                     ->  Hash  (cost=2.00..2.00 rows=100 width=8) (actual time=0.053..0.053 rows=100.00 loops=3)
                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
                            Buffers: shared hit=3
-                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=8) (actual time=0.010..0.016 rows=100.00 loops=3)
+                           ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=8) (actual time=0.017..0.022 rows=100.00 loops=3)
                                  Buffers: shared hit=3
  Planning:
-   Buffers: shared hit=10
- Planning Time: 0.376 ms
- Execution Time: 20.933 ms
+   Buffers: shared hit=7 read=3
+ Planning Time: 0.876 ms
+ Execution Time: 18.417 ms
 (33 rows)
+
+=== E. Selective text search: q=12345 ===
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6022.93..6022.98 rows=18 width=212) (actual time=49.947..54.961 rows=11.00 loops=1)
+   Buffers: shared hit=3937
+   ->  Sort  (cost=6022.93..6022.98 rows=18 width=212) (actual time=49.946..54.958 rows=11.00 loops=1)
+         Sort Key: p.name
+         Sort Method: quicksort  Memory: 27kB
+         Buffers: shared hit=3937
+         ->  Nested Loop  (cost=1000.00..6022.56 rows=18 width=212) (actual time=49.789..54.930 rows=11.00 loops=1)
+               Join Filter: (b.id = p.brand_id)
+               Rows Removed by Join Filter: 1089
+               Buffers: shared hit=3937
+               ->  Seq Scan on brands b  (cost=0.00..2.00 rows=100 width=41) (actual time=0.009..0.016 rows=100.00 loops=1)
+                     Buffers: shared hit=1
+               ->  Materialize  (cost=1000.00..5993.60 rows=18 width=171) (actual time=0.497..0.548 rows=11.00 loops=100)
+                     Storage: Memory  Maximum Storage: 19kB
+                     Buffers: shared hit=3936
+                     ->  Nested Loop  (cost=1000.00..5993.51 rows=18 width=171) (actual time=49.680..54.747 rows=11.00 loops=1)
+                           Join Filter: (c.id = p.category_id)
+                           Rows Removed by Join Filter: 539
+                           Buffers: shared hit=3936
+                           ->  Seq Scan on categories c  (cost=0.00..1.50 rows=50 width=47) (actual time=0.018..0.022 rows=50.00 loops=1)
+                                 Buffers: shared hit=1
+                           ->  Materialize  (cost=1000.00..5978.56 rows=18 width=124) (actual time=0.157..1.093 rows=11.00 loops=50)
+                                 Storage: Memory  Maximum Storage: 18kB
+                                 Buffers: shared hit=3935
+                                 ->  Gather  (cost=1000.00..5978.47 rows=18 width=124) (actual time=7.839..54.629 rows=11.00 loops=1)
+                                       Workers Planned: 2
+                                       Workers Launched: 2
+                                       Buffers: shared hit=3935
+                                       ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=8 width=124) (actual time=23.816..43.129 rows=3.67 loops=3)
+                                             Filter: (active AND ((name)::text ~~* '%12345%'::text))
+                                             Rows Removed by Filter: 66663
+                                             Buffers: shared hit=3935
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.511 ms
+ Execution Time: 55.089 ms
+(36 rows)
 
