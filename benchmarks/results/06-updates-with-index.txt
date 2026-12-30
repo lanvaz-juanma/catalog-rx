@@ -1,0 +1,27 @@
+BEGIN
+CREATE TABLE
+INSERT 0 200000
+ANALYZE
+=== U. Stock update on 10,000 products spread across the table ===
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Update on bench_products  (cost=0.00..7396.50 rows=0 width=0) (actual time=379.501..379.501 rows=0.00 loops=1)
+   Buffers: shared hit=223361 dirtied=179 written=179
+   WAL: records=69473 fpi=114 bytes=10011746 buffers full=520
+   ->  Seq Scan on bench_products  (cost=0.00..7396.50 rows=1000 width=10) (actual time=0.013..17.788 rows=10000.00 loops=1)
+         Filter: ((id % '20'::bigint) = 0)
+         Rows Removed by Filter: 190000
+         Buffers: shared hit=4394
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.345 ms
+ Execution Time: 379.663 ms
+(11 rows)
+
+=== HOT updates (out of 10,000) ===
+ hot_updates 
+-------------
+           0
+(1 row)
+
+ROLLBACK

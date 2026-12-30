@@ -1,0 +1,30 @@
+VACUUM
+=== R. Low-stock report by category ===
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1560.24..1560.37 rows=50 width=35) (actual time=3.779..3.782 rows=50.00 loops=1)
+   Sort Key: (sum((p.minimum_stock - p.stock))) DESC, c.name
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=37
+   ->  HashAggregate  (cost=1558.33..1558.83 rows=50 width=35) (actual time=3.730..3.737 rows=50.00 loops=1)
+         Group Key: c.id
+         Batches: 1  Memory Usage: 32kB
+         Buffers: shared hit=37
+         ->  Hash Join  (cost=2.41..958.84 rows=59949 width=27) (actual time=0.114..2.597 rows=8795.00 loops=1)
+               Hash Cond: (p.category_id = c.id)
+               Buffers: shared hit=37
+               ->  Index Only Scan using idx_products_low_stock on products p  (cost=0.29..786.01 rows=59949 width=16) (actual time=0.043..1.114 rows=8795.00 loops=1)
+                     Heap Fetches: 0
+                     Index Searches: 1
+                     Buffers: shared hit=36
+               ->  Hash  (cost=1.50..1.50 rows=50 width=19) (actual time=0.044..0.044 rows=50.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on categories c  (cost=0.00..1.50 rows=50 width=19) (actual time=0.018..0.021 rows=50.00 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=144
+ Planning Time: 1.825 ms
+ Execution Time: 3.952 ms
+(24 rows)
+
