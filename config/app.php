@@ -7,6 +7,23 @@ use Cake\Log\Engine\FileLog;
 use Cake\Mailer\Transport\MailTransport;
 use function Cake\Core\env;
 
+$database = [
+    'className' => Connection::class,
+    'driver' => Postgres::class,
+    'persistent' => false,
+    'host' => env('DB_HOST', 'postgres'),
+    'port' => (int)env('DB_PORT', 5432),
+    'username' => env('DB_USERNAME'),
+    'password' => env('DB_PASSWORD'),
+    'schema' => 'public',
+    'timezone' => 'UTC',
+    'encoding' => 'utf8',
+    'flags' => [],
+    'cacheMetadata' => true,
+    'quoteIdentifiers' => false,
+    'log' => false,
+];
+
 return [
     /*
      * Debug Level:
@@ -277,47 +294,8 @@ return [
 
     // config de datasource custom - catalog_rx //
     'Datasources' => [
-        'default' => [
-            'className' => Connection::class,
-            'driver' => Postgres::class,
-            'persistent' => false,
-
-            'host' => env('DB_HOST', 'postgres'),
-            'port' => env('DB_PORT', 5432),
-            'username' => env('DB_USERNAME'),
-            'password' => env('DB_PASSWORD'),
-            'database' => env('DB_DATABASE'),
-
-            'schema' => 'public',
-            'timezone' => 'UTC',
-            'encoding' => 'utf8',
-
-            'flags' => [],
-            'cacheMetadata' => true,
-            'quoteIdentifiers' => false,
-            'log' => false,
-        ],
-
-        'test' => [
-            'className' => Connection::class,
-            'driver' => Postgres::class,
-            'persistent' => false,
-
-            'host' => env('DB_HOST', 'postgres'),
-            'port' => (int)env('DB_PORT', 5432),
-            'username' => env('DB_USERNAME'),
-            'password' => env('DB_PASSWORD'),
-            'database' => env('DB_DATABASE', 'catalog_rx_test'),
-
-            'schema' => 'public',
-            'timezone' => 'UTC',
-            'encoding' => 'utf-8',
-
-            'flags' => [],
-            'cacheMetadata' => true,
-            'quoteIdentifiers' => false,
-            'log' => false,
-        ],
+        'default' => ['database' => env('DB_DATABASE')] + $database,
+        'test' => ['database' => env('DB_TEST_DATABASE', 'catalog_rx_test')] + $database,
     ],
 
     /*
