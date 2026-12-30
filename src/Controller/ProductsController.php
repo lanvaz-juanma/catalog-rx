@@ -20,7 +20,12 @@ class ProductsController extends AppController
             limit: $this->queryInt('limit') ?? 20,
         );
 
-        $this->set($search->search($criteria));
+        $start = hrtime(true);
+        $result = $search->search($criteria);
+        $elapsedMs = (hrtime(true) - $start) / 1e6;
+
+        $this->set($result);
+        $this->response = $this->response->withHeader('Server-Timing', sprintf('search;dur=%.2f', $elapsedMs));
         $this->viewBuilder()
             ->setClassName('Json')
             ->setOption('serialize', ['data', 'meta']);

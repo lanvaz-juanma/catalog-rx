@@ -23,6 +23,19 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
     docker compose exec api bin/cake migrations migrate
     docker compose exec api vendor/bin/phpunit
 
+### Caché de búsqueda
+
+Caché read-through en Redis dentro de `ProductSearchService`. Las claves incluyen una versión del catálogo que se incrementa dentro de la misma transacción que cualquier cambio en el catálogo, así que una escritura que hace rollback nunca invalida el caché y no hace falta borrar nada a mano.
+
+Medido con `bin/cake benchmark_search` (proceso en caliente, `q=drill`, 3.ª corrida):
+
+| | Tiempo |
+|---|---|
+| Sin caché (Postgres con índices, mediana de 10) | XX.X ms |
+| Con caché (Redis, mediana de 100) | 0.96 ms |
+
+Cada respuesta de la API incluye además el header `Server-Timing: search;dur=…`.
+
 ## Hoja de ruta (Roadmap)
 - [x] Esquema del catálogo con restricciones (FKs, CHECKs, SKU/slug únicos)
 - [x] Modelos con validaciones, reglas de aplicación y tests

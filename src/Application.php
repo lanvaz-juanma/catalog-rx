@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Command\BenchmarkSearchCommand;
 use App\Middleware\HostHeaderMiddleware;
 use App\Model\Table\ProductsTable;
 use App\Service\ProductSearchService;
@@ -123,6 +124,10 @@ class Application extends BaseApplication
 
             return new ProductSearchService($products, Cache::pool('catalog_search'));
         });
+
+        $container->add(BenchmarkSearchCommand::class)
+            ->addArgument(ProductSearchService::class);
+
 
     }
 

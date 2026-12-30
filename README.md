@@ -23,11 +23,24 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
     docker compose exec api bin/cake migrations migrate
     docker compose exec api vendor/bin/phpunit
 
+### Search cache
+
+Read-through Redis cache in `ProductSearchService`. Keys include a catalog version that is bumped inside the same transaction as any catalog change, so a rolled-back write never invalidates the cache and nothing is deleted by hand.
+
+Measured with `bin/cake benchmark_search` (warm process, `q=drill`, 3rd run):
+
+| | Time |
+|---|---|
+| Cache miss (indexed Postgres) | 72.5 ms |
+| Cache hit (Redis, median of 100) | 0.96 ms |
+
+Each API response also carries a `Server-Timing: search;dur=…` header.
+
 ## Roadmap
 - [x] Catalog schema with constraints (FKs, CHECKs, unique SKU/slug)
 - [x] Models with validation, application rules and tests
 - [x] Seed command (~200k products)
 - [x] Naive search endpoint, measured
 - [x] Indexes with before/after `EXPLAIN ANALYZE`
-- [ ] Search service with Redis cache
+- [x] Search service with Redis cache
 - [ ] Stock reports
