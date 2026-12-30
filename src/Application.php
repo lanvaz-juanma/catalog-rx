@@ -20,6 +20,7 @@ namespace App;
 use App\Command\BenchmarkSearchCommand;
 use App\Middleware\HostHeaderMiddleware;
 use App\Model\Table\ProductsTable;
+use App\Service\CatalogCache;
 use App\Service\ProductSearchService;
 use Cake\Cache\Cache;
 use Cake\Core\Configure;
@@ -122,7 +123,10 @@ class Application extends BaseApplication
             $products = TableRegistry::getTableLocator()->get('Products');
             assert($products instanceof ProductsTable);
 
-            return new ProductSearchService($products, Cache::pool('catalog_search'));
+            return new ProductSearchService(
+                $products,
+                new CatalogCache($products->getConnection(), Cache::pool('catalog_search')),
+            );
         });
 
         $container->add(BenchmarkSearchCommand::class)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Service;
 
 use App\Model\Table\ProductsTable;
+use App\Service\CatalogCache;
 use App\Service\ProductSearchCriteria;
 use App\Service\ProductSearchService;
 use Cake\Cache\Engine\ArrayEngine;
@@ -27,7 +28,10 @@ class ProductSearchServiceTest extends TestCase
 
         $cache = new ArrayEngine();
         $cache->init();
-        $this->service = new ProductSearchService($this->products, $cache);
+        $this->service = new ProductSearchService(
+            $this->products,
+            new CatalogCache($this->products->getConnection(), $cache),
+        );
 
         $this->createProduct('SKU-001', 'Hammer 1');
         $this->createProduct('SKU-002', 'Hammer 2');

@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Model\Behavior\CatalogVersionBehavior;
 use App\Model\Table\ProductsTable;
-use Psr\SimpleCache\CacheInterface;
 
 /**
  * Catalog search with a read-through cache keyed by catalog version.
@@ -14,26 +12,14 @@ final class ProductSearchService
 {
     public function __construct(
         private readonly ProductsTable $products,
-        private readonly CacheInterface $cache,
-    ) {
+        private readonly CatalogCache  $cache,
+    )
+    {
     }
 
-    /**
-     * @return array{data: list<array<string, mixed>>, meta: array<string, int>}
-     */
     public function search(ProductSearchCriteria $criteria): array
     {
-        $key = sprintf('v%d:%s', $this->catalogVersion(), $criteria->cacheKey());
-
-        $cached = $this->cache->get($key);
-        if ($cached !== null) {
-            return $cached;
-        }
-
-        $result = $this->query($criteria);
-        $this->cache->set($key, $result);
-
-        return $result;
+        return $this->cache->remember($criteria->cacheKey(), fn() => $this->query($criteria));
     }
 
     /**
@@ -58,7 +44,7 @@ final class ProductSearchService
             ->all();
 
         return [
-            'data' => array_map(fn ($product) => $product->toArray(), $products->toList()),
+            'data' => array_map(fn($product) => $product->toArray(), $products->toList()),
             'meta' => [
                 'page' => $criteria->page,
                 'per_page' => $criteria->limit,
@@ -66,12 +52,5 @@ final class ProductSearchService
                 'pages' => (int)ceil($total / $criteria->limit),
             ],
         ];
-    }
-
-    private function catalogVersion(): int
-    {
-        return (int)$this->products->getConnection()
-            ->execute(CatalogVersionBehavior::READ_SQL)
-            ->fetchColumn(0);
     }
 }
