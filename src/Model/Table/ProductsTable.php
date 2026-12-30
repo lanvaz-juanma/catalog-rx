@@ -45,6 +45,7 @@ class ProductsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
         $this->addBehavior('Timestamp');
+        $this->addBehavior('CatalogVersion');
         $this->belongsTo('Categories', ['foreignKey' => 'category_id', 'joinType' => 'INNER',]);
         $this->belongsTo('Brands', ['foreignKey' => 'brand_id', 'joinType' => 'INNER',]);
     }

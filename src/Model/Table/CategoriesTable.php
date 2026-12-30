@@ -43,6 +43,7 @@ class CategoriesTable extends Table
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
+        $this->addBehavior('CatalogVersion');
 
         $this->hasMany('Products', [
             'foreignKey' => 'category_id',

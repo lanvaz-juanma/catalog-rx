@@ -71,4 +71,36 @@ class ProductsTableTest extends TestCase
             ];
     }
 
+    public function testSavingBumpsCatalogVersion(): void
+    {
+        $before = $this->catalogVersion();
+
+        $this->Products->saveOrFail($this->Products->newEntity($this->validData()));
+
+        $this->assertSame($before + 1, $this->catalogVersion());
+    }
+
+    public function testRolledBackSaveDoesNotBumpCatalogVersion(): void
+    {
+        $this->Products->saveOrFail($this->Products->newEntity($this->validData()));
+        $before = $this->catalogVersion();
+
+        $this->Products->getConnection()->transactional(function (): bool {
+            $data = $this->validData(['sku' => 'SKU-002', 'slug' => 'otro-martillo']);
+            $this->Products->saveOrFail($this->Products->newEntity($data));
+
+            return false; // returning false rolls the whole transaction back
+        });
+
+        $this->assertGreaterThan(0, $before);
+        $this->assertSame($before, $this->catalogVersion());
+    }
+
+    private function catalogVersion(): int
+    {
+        return (int)$this->Products->getConnection()
+            ->execute('SELECT COALESCE(MAX(version), 0) FROM catalog_version')
+            ->fetchColumn(0);
+    }
+
 }

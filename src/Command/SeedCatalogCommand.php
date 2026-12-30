@@ -4,6 +4,7 @@ declare (strict_types=1);
 
 namespace App\Command;
 
+use App\Model\Behavior\CatalogVersionBehavior;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
@@ -86,6 +87,7 @@ class SeedCatalogCommand extends Command
             $db->execute(self::CATEGORIES_SQL, ['count' => $categories], ['count' => 'integer']);
             $db->execute(self::BRANDS_SQL, ['count' => $brands], ['count' => 'integer']);
             $db->execute(self::PRODUCTS_SQL, ['count' => $products], ['count' => 'integer']);
+            $db->execute(CatalogVersionBehavior::BUMP_SQL);
         });
 
         $connection->execute('ANALYZE categories, brands, products');

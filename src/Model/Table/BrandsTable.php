@@ -37,13 +37,11 @@ class BrandsTable extends Table
     public function initialize(array $config): void
     {
         parent::initialize($config);
-
         $this->setTable('brands');
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
-
         $this->addBehavior('Timestamp');
-
+        $this->addBehavior('CatalogVersion');
         $this->hasMany('Products', ['foreignKey' => 'brand_id',]);
     }
 
