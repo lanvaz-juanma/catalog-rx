@@ -2,36 +2,25 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use App\Service\ProductSearchCriteria;
+use App\Service\ProductSearchService;
+
 class ProductsController extends AppController
 {
-    public function index(): void
+    public function index(ProductSearchService $search): void
     {
-        $query = $this->Products->find(
-            'search',
+
+        $criteria = new ProductSearchCriteria(
             term: $this->queryString('q'),
             categoryId: $this->queryInt('category_id'),
             brandId: $this->queryInt('brand_id'),
             minPrice: $this->queryNumeric('min_price'),
             maxPrice: $this->queryNumeric('max_price'),
+            page: $this->queryInt('page') ?? 1,
+            limit: $this->queryInt('limit') ?? 20,
         );
 
-        $products = $this->paginate($query,
-            [
-                'limit' => 20,
-                'maxLimit' => 100,
-                'order' => ['name' => 'asc']
-            ]);
-
-        $this->set([
-            'data' => $products->items(),
-            'meta' => [
-                'page' => $products->currentPage(),
-                'per_page' => $products->perPage(),
-                'total' => $products->totalCount(),
-                'pages' => $products->pageCount(),
-            ],
-        ]);
-
+        $this->set($search->search($criteria));
         $this->viewBuilder()
             ->setClassName('Json')
             ->setOption('serialize', ['data', 'meta']);

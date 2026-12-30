@@ -14,9 +14,13 @@ declare(strict_types=1);
  * @since     3.3.0
  * @license   https://opensource.org/licenses/mit-license.php MIT License
  */
+
 namespace App;
 
 use App\Middleware\HostHeaderMiddleware;
+use App\Model\Table\ProductsTable;
+use App\Service\ProductSearchService;
+use Cake\Cache\Cache;
 use Cake\Core\Configure;
 use Cake\Core\ContainerInterface;
 use Cake\Datasource\FactoryLocator;
@@ -27,6 +31,7 @@ use Cake\Http\Middleware\BodyParserMiddleware;
 use Cake\Http\Middleware\CsrfProtectionMiddleware;
 use Cake\Http\MiddlewareQueue;
 use Cake\ORM\Locator\TableLocator;
+use Cake\ORM\TableRegistry;
 use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
 
@@ -111,6 +116,14 @@ class Application extends BaseApplication
     {
         // Allow your Tables to be dependency injected
         //$container->delegate(new \Cake\ORM\Locator\TableContainer());
+
+        $container->add(ProductSearchService::class, function (): ProductSearchService {
+            $products = TableRegistry::getTableLocator()->get('Products');
+            assert($products instanceof ProductsTable);
+
+            return new ProductSearchService($products, Cache::pool('catalog_search'));
+        });
+
     }
 
     /**

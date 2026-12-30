@@ -15,6 +15,8 @@ class CatalogVersionBehavior extends Behavior
     INSERT INTO catalog_version (id, version) VALUES (1, 1)
     ON CONFLICT (id) DO UPDATE SET version = catalog_version.version + 1
     SQL;
+    
+    public const READ_SQL = 'SELECT COALESCE(MAX(version), 0) FROM catalog_version';
 
     public function afterSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
     {

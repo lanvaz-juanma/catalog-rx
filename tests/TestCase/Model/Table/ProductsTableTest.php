@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Test\TestCase\Model\Table;
 
+use App\Model\Behavior\CatalogVersionBehavior;
 use App\Model\Table\ProductsTable;
 use Cake\TestSuite\TestCase;
 
@@ -99,7 +100,7 @@ class ProductsTableTest extends TestCase
     private function catalogVersion(): int
     {
         return (int)$this->Products->getConnection()
-            ->execute('SELECT COALESCE(MAX(version), 0) FROM catalog_version')
+            ->execute(CatalogVersionBehavior::READ_SQL)
             ->fetchColumn(0);
     }
 

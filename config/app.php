@@ -1,6 +1,7 @@
 <?php
 
 use Cake\Cache\Engine\FileEngine;
+use Cake\Cache\Engine\RedisEngine;
 use Cake\Database\Connection;
 use Cake\Database\Driver\Postgres;
 use Cake\Log\Engine\FileLog;
@@ -119,6 +120,14 @@ return [
             'className' => FileEngine::class,
             'path' => CACHE,
             'url' => env('CACHE_DEFAULT_URL', null),
+        ],
+
+        'catalog_search' => [
+            'className' => RedisEngine::class,
+            'host' => env('REDIS_HOST', 'redis'),
+            'port' => (int)env('REDIS_PORT', 6379),
+            'prefix' => 'catalog_rx:search:',
+            'duration' => '+10 minutes',
         ],
 
         /*
@@ -302,31 +311,31 @@ return [
      * Configures logging options
      */
     'Log' => [
-    'debug' => [
-        'className' => FileLog::class,
-        'path' => LOGS,
-        'file' => 'debug',
-        'url' => env('LOG_DEBUG_URL', null),
-        'scopes' => null,
-        'levels' => ['notice', 'info', 'debug'],
+        'debug' => [
+            'className' => FileLog::class,
+            'path' => LOGS,
+            'file' => 'debug',
+            'url' => env('LOG_DEBUG_URL', null),
+            'scopes' => null,
+            'levels' => ['notice', 'info', 'debug'],
+        ],
+        'error' => [
+            'className' => FileLog::class,
+            'path' => LOGS,
+            'file' => 'error',
+            'url' => env('LOG_ERROR_URL', null),
+            'scopes' => null,
+            'levels' => ['warning', 'error', 'critical', 'alert', 'emergency'],
+        ],
+        // To enable this dedicated query log, you need to set your datasource's log flag to true
+        'queries' => [
+            'className' => FileLog::class,
+            'path' => LOGS,
+            'file' => 'queries',
+            'url' => env('LOG_QUERIES_URL', null),
+            'scopes' => ['cake.database.queries'],
+        ],
     ],
-    'error' => [
-        'className' => FileLog::class,
-        'path' => LOGS,
-        'file' => 'error',
-        'url' => env('LOG_ERROR_URL', null),
-        'scopes' => null,
-        'levels' => ['warning', 'error', 'critical', 'alert', 'emergency'],
-    ],
-    // To enable this dedicated query log, you need to set your datasource's log flag to true
-    'queries' => [
-        'className' => FileLog::class,
-        'path' => LOGS,
-        'file' => 'queries',
-        'url' => env('LOG_QUERIES_URL', null),
-        'scopes' => ['cake.database.queries'],
-    ],
-],
 
     /*
      * Session configuration.
@@ -373,8 +382,8 @@ return [
      * To use database sessions, load the SQL file located at config/schema/sessions.sql
      */
     'Session' => [
-    'defaults' => 'php',
-],
+        'defaults' => 'php',
+    ],
 
     /**
      * DebugKit configuration.
@@ -400,10 +409,10 @@ return [
      *     Default is 5. WARNING: Increasing the max depth level can lead to an out of memory error.
      */
     'DebugKit' => [
-    'forceEnable' => filter_var(env('DEBUG_KIT_FORCE_ENABLE', false), FILTER_VALIDATE_BOOLEAN),
-    'safeTld' => env('DEBUG_KIT_SAFE_TLD', null),
-    'ignoreAuthorization' => env('DEBUG_KIT_IGNORE_AUTHORIZATION', false),
-],
+        'forceEnable' => filter_var(env('DEBUG_KIT_FORCE_ENABLE', false), FILTER_VALIDATE_BOOLEAN),
+        'safeTld' => env('DEBUG_KIT_SAFE_TLD', null),
+        'ignoreAuthorization' => env('DEBUG_KIT_IGNORE_AUTHORIZATION', false),
+    ],
 
     /**
      * TestSuite configuration.
@@ -414,7 +423,7 @@ return [
      *  - `fixtureStrategy` - Defaults to TruncateStrategy. Can be set to any class implementing FixtureStrategyInterface.
      */
     'TestSuite' => [
-    'errorLevel' => null,
-    'fixtureStrategy' => null,
-],
+        'errorLevel' => null,
+        'fixtureStrategy' => null,
+    ],
 ];
