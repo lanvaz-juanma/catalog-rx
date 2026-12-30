@@ -1,0 +1,45 @@
+VACUUM
+=== R. Low-stock report by category ===
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=6318.64..6318.76 rows=50 width=35) (actual time=15.646..19.667 rows=50.00 loops=1)
+   Sort Key: (sum((p.minimum_stock - p.stock))) DESC, c.name
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=3954
+   ->  Finalize GroupAggregate  (cost=6301.85..6317.23 rows=50 width=35) (actual time=15.550..19.621 rows=50.00 loops=1)
+         Group Key: c.id
+         Buffers: shared hit=3954
+         ->  Gather Merge  (cost=6301.85..6315.83 rows=120 width=35) (actual time=15.543..19.589 rows=150.00 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=3954
+               ->  Sort  (cost=5301.83..5301.95 rows=50 width=35) (actual time=8.630..8.634 rows=50.00 loops=3)
+                     Sort Key: c.id
+                     Sort Method: quicksort  Memory: 27kB
+                     Buffers: shared hit=3954
+                     Worker 0:  Sort Method: quicksort  Memory: 27kB
+                     Worker 1:  Sort Method: quicksort  Memory: 27kB
+                     ->  Partial HashAggregate  (cost=5299.92..5300.42 rows=50 width=35) (actual time=8.527..8.534 rows=50.00 loops=3)
+                           Group Key: c.id
+                           Batches: 1  Memory Usage: 32kB
+                           Buffers: shared hit=3938
+                           Worker 0:  Batches: 1  Memory Usage: 32kB
+                           Worker 1:  Batches: 1  Memory Usage: 32kB
+                           ->  Hash Join  (cost=2.12..5049.97 rows=24995 width=27) (actual time=0.083..8.015 rows=2931.67 loops=3)
+                                 Hash Cond: (p.category_id = c.id)
+                                 Buffers: shared hit=3938
+                                 ->  Parallel Seq Scan on products p  (cost=0.00..4976.67 rows=24995 width=16) (actual time=0.014..7.465 rows=2931.67 loops=3)
+                                       Filter: (active AND (stock < minimum_stock))
+                                       Rows Removed by Filter: 63735
+                                       Buffers: shared hit=3935
+                                 ->  Hash  (cost=1.50..1.50 rows=50 width=19) (actual time=0.041..0.042 rows=50.00 loops=3)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                       Buffers: shared hit=3
+                                       ->  Seq Scan on categories c  (cost=0.00..1.50 rows=50 width=19) (actual time=0.019..0.022 rows=50.00 loops=3)
+                                             Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=140
+ Planning Time: 1.964 ms
+ Execution Time: 19.940 ms
+(39 rows)
+

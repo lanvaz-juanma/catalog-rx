@@ -31,7 +31,7 @@ Medido con `bin/cake benchmark_search` (proceso en caliente, `q=drill`, 3.ª cor
 
 | | Tiempo |
 |---|---|
-| Sin caché (Postgres con índices, mediana de 10) | XX.X ms |
+| Sin caché (Postgres con índices, mediana de 10) | 79.88 ms |
 | Con caché (Redis, mediana de 100) | 0.96 ms |
 
 Cada respuesta de la API incluye además el header `Server-Timing: search;dur=…`.

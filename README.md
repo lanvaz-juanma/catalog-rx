@@ -31,7 +31,7 @@ Measured with `bin/cake benchmark_search` (warm process, `q=drill`, 3rd run):
 
 | | Time |
 |---|---|
-| Cache miss (indexed Postgres) | 72.5 ms |
+| Cache miss (indexed Postgres) | 79.88 ms |
 | Cache hit (Redis, median of 100) | 0.96 ms |
 
 Each API response also carries a `Server-Timing: search;dur=…` header.

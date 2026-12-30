@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Command\BenchmarkSearchCommand;
+use App\Command\BenchmarkCacheCommand;
 use App\Middleware\HostHeaderMiddleware;
 use App\Model\Table\ProductsTable;
 use App\Service\CatalogCache;
@@ -135,8 +135,9 @@ class Application extends BaseApplication
             );
         });
 
-        $container->add(BenchmarkSearchCommand::class)
-            ->addArgument(ProductSearchService::class);
+        $container->add(BenchmarkCacheCommand::class)
+            ->addArgument(ProductSearchService::class)
+            ->addArgument(StockReportService::class);
     }
 
     /**
