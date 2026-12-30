@@ -13,8 +13,8 @@ class BrandsFixture extends TestFixture
     public function init(): void
     {
         $this->records = [
-            [
-                'id' => 1, 'name' => 'Acme', 'slug' => 'Acme'],
+            ['id' => 1, 'name' => 'Acme', 'slug' => 'Acme'],
+            ['id' => 2, 'name' => 'Bosch', 'slug' => 'bosch'],
         ];
         parent::init();
     }

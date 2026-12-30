@@ -46,6 +46,26 @@ class ProductSearchServiceTest extends TestCase
         $this->assertSame(2, $result['meta']['total']);
     }
 
+    public function testFiltersByBrand(): void
+    {
+        $this->createProduct('SKU-004', 'Saw 4', brandId: 2);
+
+        $result = $this->service->search(new ProductSearchCriteria(brandId: 2));
+
+        $this->assertSame(['Saw 4'], array_column($result['data'], 'name'));
+    }
+
+    public function testFiltersByPriceRange(): void
+    {
+        $this->createProduct('SKU-004', 'Saw 4', price: '50.00');
+
+        $expensive = $this->service->search(new ProductSearchCriteria(minPrice: '20'));
+        $cheap = $this->service->search(new ProductSearchCriteria(maxPrice: '20'));
+
+        $this->assertSame(['Saw 4'], array_column($expensive['data'], 'name'));
+        $this->assertSame(3, $cheap['meta']['total']);
+    }
+
     public function testPaginates(): void
     {
         $result = $this->service->search(new ProductSearchCriteria(page: 2, limit: 2));
@@ -75,15 +95,15 @@ class ProductSearchServiceTest extends TestCase
         $this->assertSame(3, $this->service->search($criteria)['meta']['total']);
     }
 
-    private function createProduct(string $sku, string $name): void
+    private function createProduct(string $sku, string $name, int $brandId = 1, string $price = '10.00'): void
     {
         $this->products->saveOrFail($this->products->newEntity([
             'sku' => $sku,
             'name' => $name,
             'slug' => strtolower($sku),
             'category_id' => 1,
-            'brand_id' => 1,
-            'price' => '10.00',
+            'price' => $price,
+            'brand_id' => $brandId,
         ]));
     }
 

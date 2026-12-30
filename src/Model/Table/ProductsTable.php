@@ -125,13 +125,13 @@ class ProductsTable extends Table
             $query->where(['Products.category_id' => $categoryId]);
         }
         if ($brandId !== null) {
-            $query->where(['Products.category_id' => $brandId]);
+            $query->where(['Products.brand_id' => $brandId]);
         }
         if ($minPrice !== null) {
-            $query->where(['Products.category_id' => $minPrice]);
+            $query->where(['Products.price >=' => $minPrice]);
         }
         if ($maxPrice !== null) {
-            $query->where(['Products.category_id' => $maxPrice]);
+            $query->where(['Products.price <=' => $maxPrice]);
         }
 
         return $query;
