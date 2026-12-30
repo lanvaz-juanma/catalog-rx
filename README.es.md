@@ -27,7 +27,7 @@ PHP 8.5 · CakePHP 5 · PostgreSQL 18 · Redis · Docker Compose · PHPUnit
 - [x] Esquema del catálogo con restricciones (FKs, CHECKs, SKU/slug únicos)
 - [x] Modelos con validaciones, reglas de aplicación y tests
 - [x] Comando de *seed* (~200k productos)
-- [ ] Endpoint de búsqueda sin optimizar (*naive*), medido
+- [x] Endpoint de búsqueda sin optimizar (*naive*), medido
 - [ ] Índices con comparativa de `EXPLAIN ANALYZE` (antes y después)
 - [ ] Servicio de búsqueda con caché en Redis
 - [ ] Reportes de stock
